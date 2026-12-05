@@ -1,0 +1,17 @@
+{
+  "name": "personal-portfolio-express",
+  "version": "1.0.0",
+  "description": "Website gioi thieu ban than xay dung bang Node.js va Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
