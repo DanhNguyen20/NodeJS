@@ -1,0 +1,7 @@
+<%- include("partials/header", { title }) %>
+<section class="page-banner"><div class="container"><span class="eyebrow">FIND BY PRICE</span><h1>Lọc sản phẩm theo giá</h1><p>Chọn mức giá phù hợp với bạn.</p></div></section>
+<section class="section container">
+  <form action="/filter" method="GET" class="large-search"><label for="maxPrice">Giá tối đa (VNĐ)</label><input id="maxPrice" type="number" name="maxPrice" min="0" value="<%= maxPrice %>" placeholder="Ví dụ: 100000" required><button class="btn btn-primary">Áp dụng</button></form>
+  <% if (!validPrice) { %><div class="empty-state"><h2>Nhập mức giá để bắt đầu</h2><p>Ví dụ: 100000 để tìm các sản phẩm có giá không quá 100.000đ.</p></div><% } else if (products.length) { %><p class="result-count">Có <strong><%= products.length %></strong> sản phẩm giá không quá <strong><%= formatPrice(maxPrice) %></strong>.</p><div class="product-grid"><% products.forEach(product => { %><%- include("partials/product-card", { product }) %><% }) %></div><% } else { %><div class="empty-state"><h2>Không có sản phẩm phù hợp</h2><p>Chưa có sản phẩm nào có giá không quá <%= formatPrice(maxPrice) %>. Hãy thử mức giá cao hơn nhé.</p><a class="btn btn-outline" href="/products">Xem tất cả sản phẩm</a></div><% } %>
+</section>
+<%- include("partials/footer") %>

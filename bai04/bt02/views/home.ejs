@@ -1,0 +1,56 @@
+<%- include("partials/header", { title }) %>
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <span class="eyebrow">MADE WITH LOVE ♡</span>
+      <h1>Bánh ngọt<br><em>cho ngày thêm vui</em></h1>
+      <p>Những chiếc bánh tươi ngon, xinh xắn dành riêng cho khoảnh khắc ngọt ngào của bạn.</p>
+      <a class="btn btn-primary" href="/products">Khám phá ngay <span>→</span></a>
+    </div>
+    <div class="hero-art">
+      <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1100" alt="Bánh kem dâu tươi">
+      <span class="hero-sticker">Fresh<br>& Sweet</span>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-heading"><div><span class="eyebrow">SWEET COLLECTION</span><h2>Danh mục bánh</h2><p>Chọn hương vị bạn yêu thích</p></div></div>
+  <div class="category-grid">
+    <% categories.forEach(cat => { %>
+      <a class="category-card" href="/categories/<%= cat.slug %>">
+        <img src="<%= cat.image %>" alt="<%= cat.name %>" loading="lazy">
+        <span><strong><%= cat.name %></strong><small>Khám phá ngay →</small></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="container">
+    <div class="section-heading section-heading-row">
+      <div><span class="eyebrow">HANDMADE WITH LOVE</span><h2>Sản phẩm nổi bật</h2><p>Thơm ngon trong từng chiếc bánh</p></div>
+      <a class="text-link" href="/products">Xem tất cả sản phẩm →</a>
+    </div>
+    <div class="product-grid">
+      <% featuredProducts.forEach(product => { %>
+        <%- include("partials/product-card", { product }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="about-section container" id="about">
+  <div class="about-photo"><img src="https://images.unsplash.com/photo-1556217477-d325251ece38?w=1000" alt="Không gian tiệm bánh"></div>
+  <div class="about-copy"><span class="eyebrow">OUR LITTLE STORY</span><h2>Mỗi chiếc bánh là một chút yêu thương</h2><p>Sweet Cake mong muốn mang đến những chiếc bánh thơm ngon, chỉn chu và những trải nghiệm thật ngọt ngào. Chúng mình luôn lựa chọn nguyên liệu và chăm chút từng sản phẩm.</p><a class="btn btn-outline" href="/products">Xem sản phẩm</a></div>
+</section>
+
+<section class="benefits">
+  <div class="container benefits-grid">
+    <div><span>🚚</span><strong>Giao hàng tận nơi</strong><small>Nhanh chóng, an toàn</small></div>
+    <div><span>🎁</span><strong>Ưu đãi hấp dẫn</strong><small>Nhiều lựa chọn mỗi ngày</small></div>
+    <div><span>♡</span><strong>Hỗ trợ tận tâm</strong><small>Luôn sẵn sàng hỗ trợ</small></div>
+    <div><span>✿</span><strong>Bánh tươi mỗi ngày</strong><small>Chăm chút chất lượng</small></div>
+  </div>
+</section>
+<%- include("partials/footer") %>

@@ -1,0 +1,10 @@
+<%- include("partials/header", { title }) %>
+<section class="section container">
+  <div class="breadcrumb"><a href="/">Trang chủ</a> / <a href="/categories/<%= product.slug %>"><%= product.category %></a> / <span><%= product.name %></span></div>
+  <div class="detail-layout">
+    <div class="detail-image"><img src="<%= product.image %>" alt="<%= product.name %>"></div>
+    <div class="detail-info"><span class="eyebrow"><%= product.category %></span><h1><%= product.name %></h1><p class="detail-code">Mã sản phẩm: <strong><%= product.code %></strong></p><p class="detail-price"><%= formatPrice(product.price) %></p><p class="detail-description"><%= product.description %></p><div class="detail-note">♡ Bánh được chuẩn bị và đóng gói cẩn thận.</div><a class="btn btn-primary" href="/products">← Quay lại sản phẩm</a></div>
+  </div>
+  <% if (relatedProducts.length) { %><div class="section-heading related-heading"><div><span class="eyebrow">YOU MAY ALSO LIKE</span><h2>Sản phẩm cùng danh mục</h2></div></div><div class="product-grid"><% relatedProducts.forEach(product => { %><%- include("partials/product-card", { product }) %><% }) %></div><% } %>
+</section>
+<%- include("partials/footer") %>

@@ -1,0 +1,7 @@
+<%- include("partials/header", { title }) %>
+<section class="page-banner"><div class="container"><span class="eyebrow">SWEET COLLECTION</span><h1><%= heading %></h1><p><%= description %></p></div></section>
+<section class="section container">
+  <div class="listing-toolbar"><span>Có <strong><%= products.length %></strong> sản phẩm</span><form action="/filter" method="GET" class="inline-filter"><label for="maxPrice">Lọc giá tối đa</label><input id="maxPrice" name="maxPrice" type="number" min="0" placeholder="Ví dụ 100000"><button class="btn btn-primary btn-small">Lọc giá</button></form></div>
+  <% if (products.length) { %><div class="product-grid"><% products.forEach(product => { %><%- include("partials/product-card", { product }) %><% }) %></div><% } else { %><div class="empty-state"><h2>Chưa có sản phẩm</h2><p>Hiện chưa có sản phẩm phù hợp.</p></div><% } %>
+</section>
+<%- include("partials/footer") %>

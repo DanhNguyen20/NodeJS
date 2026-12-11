@@ -1,0 +1,16 @@
+</main>
+<footer class="site-footer" id="contact">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="/"><span class="brand-icon">🧁</span><span><strong>Sweet Cake</strong><small>Ngọt ngào từng khoảnh khắc ♡</small></span></a>
+      <p class="footer-note">Trao gửi yêu thương qua từng chiếc bánh.</p>
+    </div>
+    <div><h3>Khám phá</h3><a href="/">Trang chủ</a><a href="/products">Tất cả sản phẩm</a><a href="/#about">Giới thiệu</a></div>
+    <div><h3>Danh mục</h3><% categories.slice(0, 4).forEach(cat => { %><a href="/categories/<%= cat.slug %>"><%= cat.name %></a><% }) %></div>
+    <div><h3>Liên hệ</h3><p>Hotline: 0900 123 456</p><p>Email: sweetcake@example.com</p><p>Phục vụ mỗi ngày</p></div>
+  </div>
+  <div class="copyright">© 2026 Sweet Cake. Bài thực hành Node.js.</div>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>

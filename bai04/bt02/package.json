@@ -1,0 +1,14 @@
+{
+  "name": "sweet-cake-bt02",
+  "version": "1.0.0",
+  "description": "Website cửa hàng bánh ngọt sử dụng Node.js và Express",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2"
+  }
+}

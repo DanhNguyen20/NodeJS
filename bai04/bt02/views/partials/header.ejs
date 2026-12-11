@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Sweet Cake</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="/">
+      <span class="brand-icon">🧁</span>
+      <span><strong>Sweet Cake</strong><small>Ngọt ngào từng khoảnh khắc ♡</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Mở menu">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="/">Trang chủ</a>
+      <a href="/products">Sản phẩm</a>
+      <div class="nav-dropdown">
+        <a href="/products">Danh mục⌄</a>
+        <div class="dropdown-menu">
+          <% categories.forEach(cat => { %>
+            <a href="/categories/<%= cat.slug %>"><%= cat.name %></a>
+          <% }) %>
+        </div>
+      </div>
+      <a href="/#about">Giới thiệu</a>
+      <a href="/#contact">Liên hệ</a>
+    </nav>
+    <form class="nav-search" action="/search" method="GET">
+      <input type="search" name="name" placeholder="Tìm kiếm bánh..." aria-label="Tìm kiếm bánh">
+      <button type="submit" aria-label="Tìm kiếm">⌕</button>
+    </form>
+  </div>
+</header>
+<main>
