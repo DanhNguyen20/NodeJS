@@ -1,0 +1,9 @@
+<%- include("partials/header", { title }) %>
+<section class="category-hero" style="--category-image: url('<%= category.image %>')">
+  <div class="container category-hero-inner"><span class="eyebrow">SWEET CATEGORY</span><h1><%= category.name %></h1><p><%= category.description %></p><a class="btn btn-primary" href="#categoryProducts">Khám phá sản phẩm ↓</a></div>
+</section>
+<section class="section container" id="categoryProducts">
+  <div class="listing-toolbar"><span>Danh mục <strong><%= category.name %></strong> · <%= products.length %> sản phẩm</span><form action="/filter" method="GET" class="inline-filter"><label for="maxPrice">Giá tối đa</label><input id="maxPrice" name="maxPrice" type="number" min="0" placeholder="Nhập giá"><button class="btn btn-primary btn-small">Lọc</button></form></div>
+  <% if (products.length) { %><div class="product-grid"><% products.forEach(product => { %><%- include("partials/product-card", { product }) %><% }) %></div><% } else { %><div class="empty-state"><h2>Danh mục đang cập nhật</h2><p>Sweet Cake sẽ sớm bổ sung thêm sản phẩm.</p><a class="btn btn-primary" href="/products">Xem tất cả sản phẩm</a></div><% } %>
+</section>
+<%- include("partials/footer") %>

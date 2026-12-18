@@ -1,0 +1,12 @@
+<article class="product-card">
+  <a class="product-image" href="/products/<%= product.id %>">
+    <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy">
+    <% if (product.tag) { %><span class="product-tag"><%= product.tag %></span><% } %>
+  </a>
+  <div class="product-info">
+    <span class="product-category"><%= product.category %></span>
+    <h3><a href="/products/<%= product.id %>"><%= product.name %></a></h3>
+    <p class="price"><%= formatPrice(product.price) %></p>
+    <a class="btn btn-soft btn-small" href="/products/<%= product.id %>">Xem chi tiết <span>→</span></a>
+  </div>
+</article>

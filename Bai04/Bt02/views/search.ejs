@@ -1,0 +1,7 @@
+<%- include("partials/header", { title }) %>
+<section class="page-banner"><div class="container"><span class="eyebrow">FIND YOUR FAVORITE</span><h1>Kết quả tìm kiếm</h1><p><% if (name) { %>Từ khóa: “<%= name %>”<% } else { %>Nhập tên bánh bạn muốn tìm kiếm.<% } %></p></div></section>
+<section class="section container">
+  <form action="/search" method="GET" class="large-search"><input type="search" name="name" value="<%= name %>" placeholder="Bạn muốn tìm loại bánh nào?"><button class="btn btn-primary">Tìm kiếm</button></form>
+  <% if (products.length) { %><p class="result-count">Tìm thấy <strong><%= products.length %></strong> sản phẩm.</p><div class="product-grid"><% products.forEach(product => { %><%- include("partials/product-card", { product }) %><% }) %></div><% } else { %><div class="empty-state"><div class="empty-icon">♡</div><h2>Không tìm thấy sản phẩm</h2><p>Không có sản phẩm nào phù hợp với từ khóa “<%= name %>”. Hãy thử từ khóa khác nhé!</p><a class="btn btn-outline" href="/products">Xem tất cả sản phẩm</a></div><% } %>
+</section>
+<%- include("partials/footer") %>
