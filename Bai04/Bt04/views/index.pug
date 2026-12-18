@@ -1,0 +1,95 @@
+extends layout
+
+block content
+  section.hero
+    .hero-copy
+      .eyebrow STUDENT PERFORMANCE
+      h1 Biến nỗ lực thành <span>kết quả.</span>
+      p Nhập điểm số của bạn để xem điểm trung bình và đánh giá kết quả học tập nhanh chóng, chính xác.
+      .hero-tags
+        b ✓ Tính điểm tự động
+        b ◈ Công thức trọng số
+    .hero-visual
+      .orbit
+      .floating-card
+        small YOUR SCORE
+        strong 8.5
+        span Điểm trung bình
+        hr
+        em ✦ Theo dõi tiến độ của bạn
+      .float-label.label-one
+        strong +20%
+        small Thường xuyên
+      .float-label.label-two
+        strong 50%
+        small Cuối kỳ
+  section.content-grid
+    .form-card
+      .card-heading
+        .heading-icon ✎
+        div
+          h2 Nhập thông tin học tập
+          p Điền đầy đủ các trường bên dưới
+      if errors && errors.length
+        .alert
+          strong Vui lòng kiểm tra lại thông tin
+          ul
+            each error in errors
+              li= error
+      form#scoreForm(action="/ket-qua", method="POST")
+        .field
+          label(for="fullName") Họ và tên
+          input#fullName(type="text", name="fullName", placeholder="Ví dụ: Nguyễn Minh Anh", value=values.fullName || "", maxlength="60", required)
+        .score-fields
+          .field
+            label(for="regular") Điểm thường xuyên
+            input#regular(type="number", name="regular", placeholder="0 – 10", min="0", max="10", step="0.1", value=values.regular || "", required)
+            small Trọng số <b>20%</b>
+          .field
+            label(for="midterm") Điểm giữa kỳ
+            input#midterm(type="number", name="midterm", placeholder="0 – 10", min="0", max="10", step="0.1", value=values.midterm || "", required)
+            small Trọng số <b>30%</b>
+          .field.full
+            label(for="finalExam") Điểm cuối kỳ
+            input#finalExam(type="number", name="finalExam", placeholder="Nhập điểm cuối kỳ (0 – 10)", min="0", max="10", step="0.1", value=values.finalExam || "", required)
+            small Trọng số <b>50%</b>
+        .formula
+          span ∑
+          div
+            strong Công thức tính điểm
+            small Điểm TB = TX × 20% + GK × 30% + CK × 50%
+        button.submit(type="submit")
+          | Tính kết quả học tập
+          span →
+        .privacy ◈ Thông tin chỉ được sử dụng để tính kết quả trong phiên này.
+    aside.info-card
+      .eyebrow.purple HƯỚNG DẪN XẾP LOẠI
+      h2 Mỗi điểm số là một bước tiến.
+      p Kết quả được phân loại dựa trên điểm trung bình có trọng số.
+      .scale
+        .scale-row
+          i.green
+          div
+            strong Xuất sắc
+            small Từ 8.5 đến 10.0
+          b.grade-a A
+        .scale-row
+          i.blue
+          div
+            strong Khá
+            small Từ 7.0 đến dưới 8.5
+          b.grade-b B
+        .scale-row
+          i.yellow
+          div
+            strong Trung bình
+            small Từ 5.0 đến dưới 7.0
+          b.grade-c C
+        .scale-row
+          i.red
+          div
+            strong Chưa đạt
+            small Dưới 5.0
+          b.grade-d D
+      blockquote “Thành công là tổng hòa của những nỗ lực nhỏ, lặp lại mỗi ngày.”
+        cite GRADEFLOW NOTE

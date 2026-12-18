@@ -1,0 +1,40 @@
+extends layout
+
+block content
+  .result-wrap
+    a.back(href="/") ← Quay lại nhập điểm
+    section.result-card(class=resultClass)
+      .result-icon ✦
+      .eyebrow.purple KẾT QUẢ HỌC TẬP
+      h1 Hoàn thành rồi, <span>#{fullName}</span>!
+      p.subtitle Đây là kết quả dựa trên các cột điểm bạn đã cung cấp.
+      .score-box
+        small ĐIỂM TRUNG BÌNH
+        strong= average.toFixed(2)
+        span / 10
+        b= classification
+        p= description
+      .breakdown
+        h2 Chi tiết điểm số
+        .score-line
+          label Thường xuyên
+          strong= regular.toFixed(1)
+          small 20%
+          .track
+            i(style=`width:${regular * 10}%`)
+        .score-line
+          label Giữa kỳ
+          strong= midterm.toFixed(1)
+          small 30%
+          .track
+            i(style=`width:${midterm * 10}%`)
+        .score-line
+          label Cuối kỳ
+          strong= finalExam.toFixed(1)
+          small 50%
+          .track
+            i(style=`width:${finalExam * 10}%`)
+      .actions
+        a.submit(href="/") Tính điểm lại
+        button.print(type="button", onclick="window.print()") In kết quả
+      .note Công thức: TX × 0.2 + GK × 0.3 + CK × 0.5

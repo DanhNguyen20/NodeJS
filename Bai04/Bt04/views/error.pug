@@ -1,0 +1,10 @@
+extends layout
+
+block content
+  .error-wrap
+    .error-card
+      strong.error-code= code
+      .error-symbol !
+      h1= title
+      p= message
+      a.submit(href="/") Trở về trang chủ
