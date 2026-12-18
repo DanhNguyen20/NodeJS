@@ -1,0 +1,31 @@
+<%- include('../partials/dauTrang', { tieuDe }) %>
+<section class="dau-muc">
+  <div><p class="nhan">QUẢN LÝ THƯ VIỆN</p><h1>Kho sách của bạn</h1><p class="mo-ta">Quản lý thông tin sách đơn giản và tiện lợi.</p></div>
+  <a class="nut" href="/sach/them">＋ Thêm sách mới</a>
+</section>
+<section class="thong-ke">
+  <div class="the-thong-ke"><span>Tổng số đầu sách</span><strong><%= danhSach.length %></strong></div>
+  <div class="the-thong-ke"><span>Chức năng</span><strong>Tra cứu · Quản lý</strong></div>
+</section>
+<form class="tim-kiem" action="/sach" method="GET">
+  <input type="search" name="tuKhoa" value="<%= tuKhoa %>" placeholder="Tìm theo mã, tên, tác giả hoặc thể loại...">
+  <button class="nut" type="submit">Tìm kiếm</button>
+  <% if (tuKhoa) { %><a class="nut nut-phu" href="/sach">Xóa lọc</a><% } %>
+</form>
+<div class="dau-bang"><h2>Danh sách sách</h2><span><%= danhSach.length %> kết quả</span></div>
+<div class="bang-boc">
+<table>
+<thead><tr><th>Mã sách</th><th>Tên sách</th><th>Tác giả</th><th>Thể loại</th><th>Năm XB</th><th>Số lượng</th><th>Thao tác</th></tr></thead>
+<tbody>
+<% if (danhSach.length) { danhSach.forEach(sach => { %>
+<tr>
+<td><span class="ma-sach"><%= sach.ma %></span></td>
+<td><a class="ten-sach" href="/sach/<%= encodeURIComponent(sach.ma) %>"><%= sach.ten %></a></td>
+<td><%= sach.tacGia %></td><td><span class="nhan-the-loai"><%= sach.theLoai %></span></td>
+<td><%= sach.namXuatBan %></td><td><%= sach.soLuong %></td>
+<td class="hanh-dong"><a href="/sach/<%= encodeURIComponent(sach.ma) %>/sua">Sửa</a>
+<form method="POST" action="/sach/<%= encodeURIComponent(sach.ma) %>/xoa" onsubmit="return confirm('Bạn có chắc muốn xóa sách này?')"><button class="nut-xoa" type="submit">Xóa</button></form></td>
+</tr>
+<% }) } else { %><tr><td colspan="7" class="rong">Không tìm thấy sách phù hợp.</td></tr><% } %>
+</tbody></table></div>
+<%- include('../partials/cuoiTrang') %>

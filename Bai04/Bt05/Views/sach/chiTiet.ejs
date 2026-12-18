@@ -1,0 +1,14 @@
+<%- include('../partials/dauTrang', { tieuDe }) %>
+<a class="quay-lai" href="/sach">← Quay lại danh sách</a>
+<section class="khung-noi-dung">
+  <p class="nhan">THÔNG TIN SÁCH</p><h1><%= sach.ten %></h1>
+  <div class="chi-tiet">
+    <div><span>Mã sách</span><strong><%= sach.ma %></strong></div>
+    <div><span>Tác giả</span><strong><%= sach.tacGia %></strong></div>
+    <div><span>Thể loại</span><strong><%= sach.theLoai %></strong></div>
+    <div><span>Năm xuất bản</span><strong><%= sach.namXuatBan %></strong></div>
+    <div><span>Số lượng hiện có</span><strong><%= sach.soLuong %></strong></div>
+  </div>
+  <div class="nut-nhom"><a class="nut" href="/sach/<%= encodeURIComponent(sach.ma) %>/sua">Chỉnh sửa thông tin</a><a class="nut nut-phu" href="/sach">Trở về</a></div>
+</section>
+<%- include('../partials/cuoiTrang') %>

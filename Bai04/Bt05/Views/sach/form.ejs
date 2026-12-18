@@ -1,0 +1,16 @@
+<%- include('../partials/dauTrang', { tieuDe }) %>
+<a class="quay-lai" href="/sach">← Quay lại danh sách</a>
+<section class="khung-form">
+  <p class="nhan">THÔNG TIN ĐẦU SÁCH</p><h1><%= tieuDe %></h1>
+  <% if (loi.length) { %><div class="hop-loi"><strong>Vui lòng kiểm tra lại:</strong><ul><% loi.forEach(x => { %><li><%= x %></li><% }) %></ul></div><% } %>
+  <form method="POST" action="<%= hanhDong %>" class="luoi-form">
+    <label>Mã sách<input name="ma" value="<%= sach.ma || '' %>" <%= sach.ma && tieuDe.includes('Cập nhật') ? 'readonly' : '' %> required maxlength="12" placeholder="Ví dụ: S011"></label>
+    <label>Tên sách<input name="ten" value="<%= sach.ten || '' %>" required maxlength="120" placeholder="Nhập tên sách"></label>
+    <label>Tác giả<input name="tacGia" value="<%= sach.tacGia || '' %>" required maxlength="80" placeholder="Nhập tên tác giả"></label>
+    <label>Thể loại<input name="theLoai" value="<%= sach.theLoai || '' %>" required maxlength="50" placeholder="Ví dụ: Văn học"></label>
+    <label>Năm xuất bản<input type="number" name="namXuatBan" value="<%= sach.namXuatBan || '' %>" min="1000" max="<%= new Date().getFullYear() %>" required></label>
+    <label>Số lượng<input type="number" name="soLuong" value="<%= Number.isInteger(sach.soLuong) ? sach.soLuong : '' %>" min="0" required></label>
+    <div class="nut-nhom full"><button class="nut" type="submit"><%= nutBam %></button><a class="nut nut-phu" href="/sach">Hủy</a></div>
+  </form>
+</section>
+<%- include('../partials/cuoiTrang') %>
