@@ -1,0 +1,3 @@
+Dòng 1: Học lập trình Node.js.
+Dòng 2: Thực hành module fs trong Node.js.
+Dòng 3: Tạo, ghi, đổi tên, đọc và xóa tập tin.
