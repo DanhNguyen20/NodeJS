@@ -1,0 +1,77 @@
+/* Thiết lập giao diện chung */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f2f5;
+    text-align: center;
+    margin: 0;
+    padding: 40px;
+}
+
+/* Khung máy tính */
+.container {
+    background-color: white;
+    width: 350px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Tiêu đề */
+h1 {
+    color: #007bff;
+}
+
+/* Biểu mẫu */
+form {
+    text-align: left;
+}
+
+/* Nhãn */
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* Ô nhập dữ liệu */
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Nút tính toán */
+button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Hiển thị kết quả */
+.result {
+    margin-top: 25px;
+    padding: 10px;
+    background-color: #e7f3ff;
+    color: #007bff;
+    border-radius: 5px;
+}
+
+.footer {
+    margin-top: 25px;
+    color: gray;
+    font-size: 13px;
+}
