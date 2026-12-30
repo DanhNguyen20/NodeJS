@@ -5,7 +5,7 @@
 - **Ngành:** Công nghệ Thông tin — Trường Cao đẳng Kỹ thuật Công nghệ Nha Trang
 - **Công nghệ:** Node.js, Express, MongoDB (Mongoose), RESTful API (JSON)
 - **Đường dẫn repository:** 
-- **Ứng dụng triển khai (Render):** `https://<ten-service-cua-ban>.onrender.com` *(thay bằng link Render thật của bạn)*
+- **Ứng dụng triển khai (Render):** 
 
 ---
 
