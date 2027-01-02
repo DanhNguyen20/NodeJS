@@ -5,7 +5,7 @@
 - **Ngành:** Công nghệ Thông tin — Trường Cao đẳng Kỹ thuật Công nghệ Nha Trang
 - **Công nghệ:** Node.js, Express, MongoDB (Mongoose), RESTful API (JSON)
 - **Đường dẫn repository:** https://github.com/DanhNguyen20/NodeJS/edit/main/Bai05/QuanlyCV
-- **Ứng dụng triển khai (Render):** 
+- **Ứng dụng triển khai (Render):** https://quanlycv-4il0.onrender.com/
 
 ---
 
