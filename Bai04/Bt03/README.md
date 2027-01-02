@@ -90,8 +90,7 @@ Có thể đặt biến môi trường `ADMIN_CODE` trong phần Environment c�
 
 ### Link ứng dụng đã triển khai
 **Thay dòng dưới bằng URL thật do Render cấp sau khi deploy thành công:**
-
-`CHUA_CAP_NHAT_URL_RENDER`
+https://nodejs-1-qdxa.onrender.com/
 
 ### Ảnh minh chứng hosting
 Sau khi deploy, lưu ảnh thật:
